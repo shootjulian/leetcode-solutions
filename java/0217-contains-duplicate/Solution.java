@@ -1,18 +1,21 @@
+import java.util.HashSet;
+
 class Solution {
     public boolean containsDuplicate(int[] nums) {
 
-        boolean duplicated = false;
+        HashSet<Integer> numbers = new HashSet<>();
 
         for (int i = 0; i < nums.length; i++){
-            for (int j = i+1; j < nums.length; j++){
-                if (nums[i] == nums[j]){
-                    duplicated = true;
-                    return duplicated;
-                }
+
+            boolean added = numbers.add(nums[i]);
+
+            if (added == false){
+                return true;
             }
+
         }
 
-        return duplicated;
+        return false;
 
     }
 }
